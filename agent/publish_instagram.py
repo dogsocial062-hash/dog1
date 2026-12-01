@@ -114,7 +114,10 @@ def main():
         return fail("Safety check flagged this post, not publishing: " + "; ".join(issues))
     print(f"Post {date} ({fmt}): {len(caption)} chars, {len(urls)} file(s): " + ", ".join(urls))
 
-    token, uid = os.getenv("INSTAGRAM_ACCESS_TOKEN", ""), os.getenv("INSTAGRAM_USER_ID", "")
+    token = os.getenv("INSTAGRAM_ACCESS_TOKEN", "").strip().strip("\"'").removeprefix("Bearer ").strip()
+    uid = os.getenv("INSTAGRAM_USER_ID", "").strip().strip("\"'")
+    # Safe diagnostics (no secret value): shape only.
+    print(f"Token shape: length={len(token)}, prefix={token[:4]!r}, has_space={' ' in token}, user_id_digits={uid.isdigit()}")
     if os.getenv("DRY_RUN") == "1":
         if token and uid:  # read-only check that the saved secrets work
             try:
