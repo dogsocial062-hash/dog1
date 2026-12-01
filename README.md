@@ -52,7 +52,7 @@ DRY_RUN=1 POST_DATE=2026-11-28 python -m agent.run_daily
 
 ## Plan v2 (current)
 
-`content_plan.csv` is the 30-day plan starting 2026-12-03 (change `START` in the generator to shift it). Rules enforced by
+`content_plan.csv` is the 30-day plan starting 2026-12-01 (change `START` in the generator to shift it). Rules enforced by
 `agent/safety.py`: no AI wording, no Petandim or LifeVantage, no vet lines, no disease or income claims, at most 5 hashtags.
 The first plan is kept in `archive_v1/`.
 
