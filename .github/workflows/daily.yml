@@ -2,7 +2,7 @@ name: Daily draft
 
 on:
   schedule:
-    - cron: "0 14 * * *"   # 14:00 UTC = 9:00 am ET (draft early so you can approve before noon)
+    - cron: "0 11 * * *"   # 11:00 UTC = 5:00 pm Dhaka; GitHub delays up to ~1 hr, so the draft lands well before 7 pm Dhaka
   workflow_dispatch:
     inputs:
       post_date:
