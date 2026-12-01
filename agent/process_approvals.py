@@ -37,6 +37,15 @@ def main():
         if not cb or not cb.get("data"):
             continue
         msg = cb.get("message") or {}
+        if cb["data"] == "test:ok":  # button from the Telegram test workflow, works in any chat
+            who = (cb.get("from") or {}).get("first_name", "Someone")
+            telegram.answer_callback(cb["id"], "Tap received.")
+            requests_chat = msg.get("chat", {}).get("id")
+            if requests_chat is not None:
+                os.environ["TELEGRAM_CHAT_ID"], saved = str(requests_chat), os.environ["TELEGRAM_CHAT_ID"]
+                telegram.send_message(f"Test OK: tap from {who} received in this chat (id {requests_chat}).")
+                os.environ["TELEGRAM_CHAT_ID"] = saved
+            continue
         if str(msg.get("chat", {}).get("id")) != chat:
             print("Ignored a tap from another chat.")
             continue
