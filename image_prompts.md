@@ -1,113 +1,134 @@
-# Image prompts for the Gemini app
+# Image prompts for the Gemini app (plan v2)
 
-How to use: open the Gemini app, attach `character_ref.png` (Kona's reference photo) to every chat, paste the prompt, and
-ask for a square (1:1) image. Save it as **JPEG** named exactly as shown, then add it to the `images/` folder of the repo.
-If Kona's face drifts, say: "Keep the dog's face identical to the attached photo." If text in the image is misspelled, ask again or remove the text.
+How to use: attach `character_ref.png` to every chat, paste the prompt, ask for a square (1:1) image. Save as JPEG with the file name shown, then add it to `images/`. If Kona's face drifts say: "Keep the dog's face identical to the attached photo." If the text in the picture is misspelled, ask again.
 
-Kona: young Australian Shepherd-type puppy, wide white blaze down forehead and muzzle, copper-tan cheeks and eyebrow spots, brown-and-gray merle folded ears, large round amber-brown eyes, chocolate-brown nose, fluffy fur, no collar. Always an AI-generated character.
+Kona: young Australian Shepherd-type dog, wide white blaze down forehead and muzzle, copper-tan cheeks and eyebrow spots, brown-and-gray merle folded ears, large round amber-brown eyes, chocolate-brown nose, no collar.
 
-Post days that need a real photo (owner's dog) or a collage are marked and have no prompt.
+## I-01 - Day 1 (2026-12-03)
+File name: `images/2026-12-03_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in a tiny lab coat and round glasses at a desk with a chewed pencil. Text on the image, exactly and correctly spelled, nothing else: "Meet Kona. Smart pup. Big opinions.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-11-23 (Mon) - I'm not real. My opinions on treats are.
-File name: `images/2026-11-23.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: hero portrait. Mood: "I'm not real. My opinions on treats are.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+## I-02 - Day 1 (2026-12-03)
+File name: `images/2026-12-03_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona pointing at a chalkboard with three doodles: a cell, a paw print, a water bottle. Text on the image, exactly and correctly spelled, nothing else: "Cells. Paws. Plastic.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-11-24 (Tue) - Guests arrive Thursday. Does your dog have a plan?
-File name: `images/2026-11-24.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: checklist graphic. Mood: "Guests arrive Thursday. Does your dog have a plan?". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-11-25 (Wed) - What is your dog thankful for? Mine: the fridge.
-File name: `images/2026-11-25.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: dog with a pumpkin. Mood: "What is your dog thankful for? Mine: the fridge.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-11-27 (Fri) - Humans fight over TVs. I wait by the fridge.
-File name: `images/2026-11-27.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: meme layout. Mood: "Humans fight over TVs. I wait by the fridge.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-11-28 (Sat) - My human asked what goes in my daily chew.
-File name: `images/2026-11-28.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: dog with product. Mood: "My human asked what goes in my daily chew.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-11-29 (Sun) - Sunday walk. Show me yours.
-File name: `images/2026-11-29.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: autumn walk. Mood: "Sunday walk. Show me yours.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-11-30 (Mon) - My Cyber Monday cart: one stick, zero regrets.
-File name: `images/2026-11-30.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: wish-list layout. Mood: "My Cyber Monday cart: one stick, zero regrets.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-12-01 (Tue) - Is it too cold for the walk? 3 checks.
-File name: `images/2026-12-01.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: 3-step graphic. Mood: "Is it too cold for the walk? 3 checks.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-12-02 (Wed) - Walk or nap? Choose wisely.
-File name: `images/2026-12-02.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: split layout. Mood: "Walk or nap? Choose wisely.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-12-04 (Fri) - Dog logic, explained.
+## I-03 - Day 2 (2026-12-04)
 File name: `images/2026-12-04.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: meme layout. Mood: "Dog logic, explained.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona peering through a toy microscope at a glowing cell. Text on the image, exactly and correctly spelled, nothing else: "Every wag starts in a cell.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-05 (Sat) - Two ingredients, in dog terms.
-File name: `images/2026-12-05.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: ingredient card. Mood: "Two ingredients, in dog terms.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-12-06 (Sun) - Meet the pack: [follower dog].
+## I-04 - Day 4 (2026-12-06)
 File name: `images/2026-12-06.jpg`
-Use real photos with the owner's written permission. No Gemini prompt needed.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona on a doormat getting her paws wiped, looking smug. Text on the image, exactly and correctly spelled, nothing else: "10-second paw wipe.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-07 (Mon) - Kona vs the Christmas tree. The tree lost.
-File name: `images/2026-12-07.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: tree scene. Mood: "Kona vs the Christmas tree. The tree lost.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+## I-05 - Day 5 (2026-12-07)
+File name: `images/2026-12-07_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in a detective hat holding a magnifying glass over a folder marked case file. Text on the image, exactly and correctly spelled, nothing else: "Case file #1: where does plastic hide?". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-08 (Tue) - 5 habits of a happy older dog.
+## I-06 - Day 5 (2026-12-07)
+File name: `images/2026-12-07_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Cartoon flat lay of suspects: bowl, squeaky toy, bag, carpet fibers. Text on the image, exactly and correctly spelled, nothing else: "Bowls, bags, dust, fibers.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-07 - Day 6 (2026-12-08)
 File name: `images/2026-12-08.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: 5-point graphic. Mood: "5 habits of a happy older dog.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona behind a game-show podium with FACT and FETCH paddles. Text on the image, exactly and correctly spelled, nothing else: "No spray at my house = zero exposure?". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-09 (Wed) - Caption this.
-File name: `images/2026-12-09.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: reaction pose. Mood: "Caption this.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+## I-08 - Day 8 (2026-12-10)
+File name: `images/2026-12-10.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Tug-of-war: grumpy blob characters versus a cheerful berry team, Kona refereeing. Text on the image, exactly and correctly spelled, nothing else: "Balance is the goal.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-11 (Fri) - Things dogs do at 3 a.m.
-File name: `images/2026-12-11.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: meme layout. Mood: "Things dogs do at 3 a.m.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+## I-09 - Day 9 (2026-12-11)
+File name: `images/2026-12-11_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding a long wish-list scroll that unrolls to the floor. Text on the image, exactly and correctly spelled, nothing else: "Kona's wish list.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-12 (Sat) - How the daily chew fits into a routine.
+## I-10 - Day 9 (2026-12-11)
+File name: `images/2026-12-11_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Flat lay of five icons: stainless bowl, silicone mat, paw wipes, wool blanket, glass container. Text on the image, exactly and correctly spelled, nothing else: "Five small upgrades.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-11 - Day 10 (2026-12-12)
 File name: `images/2026-12-12.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: routine graphic. Mood: "How the daily chew fits into a routine.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona sniffing a kibble bowl, one eyebrow raised, detective hat on. Text on the image, exactly and correctly spelled, nothing else: "One UK study found microplastics in pet food.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-13 (Sun) - Meet the pack, part 2.
-File name: `images/2026-12-13.jpg`
-Use real photos with the owner's written permission. No Gemini prompt needed.
-
-## 2026-12-14 (Mon) - Santa Paws has entered the chat.
+## I-12 - Day 12 (2026-12-14)
 File name: `images/2026-12-14.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: Santa hat portrait. Mood: "Santa Paws has entered the chat.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona proudly beside a shiny stainless bowl, a plastic bowl glaring in the background. Text on the image, exactly and correctly spelled, nothing else: "My bowl, upgraded.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-15 (Tue) - 4 holiday hazards on the floor.
-File name: `images/2026-12-15.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: hazard graphic. Mood: "4 holiday hazards on the floor.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+## I-13 - Day 13 (2026-12-15)
+File name: `images/2026-12-15_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona asleep, thought bubble of tiny cell workers running power plants. Text on the image, exactly and correctly spelled, nothing else: "Day shift: make energy.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-16 (Wed) - What's on your dog's holiday wish list?
+## I-14 - Day 13 (2026-12-15)
+File name: `images/2026-12-15_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Same scene at night, tiny workers sweeping with little brooms. Text on the image, exactly and correctly spelled, nothing else: "Night shift: tidy up.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-15 - Day 14 (2026-12-16)
 File name: `images/2026-12-16.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: wish-list layout. Mood: "What's on your dog's holiday wish list?". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Split scene: Kona choosing a sidewalk over a lawn with a sign. Text on the image, exactly and correctly spelled, nothing else: "Freshly sprayed? Wait until dry.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-18 (Fri) - Kona reviews holiday movies.
+## I-16 - Day 16 (2026-12-18)
 File name: `images/2026-12-18.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: review card. Mood: "Kona reviews holiday movies.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona next to a robot vacuum, dust bunnies with tiny worried faces. Text on the image, exactly and correctly spelled, nothing else: "Dust bunnies are suspects.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-19 (Sat) - One healthy habit for 2027.
-File name: `images/2026-12-19.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: 2027 routine card. Mood: "One healthy habit for 2027.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+## I-17 - Day 17 (2026-12-19)
+File name: `images/2026-12-19_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona with bath bubbles on her head, game-show podium. Text on the image, exactly and correctly spelled, nothing else: "Fact or Fetch: wiping paws after walks helps?". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-20 (Sun) - Thank you, pack.
+## I-18 - Day 17 (2026-12-19)
+File name: `images/2026-12-19_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding the FACT paddle, sparkles. Text on the image, exactly and correctly spelled, nothing else: "FACT: less lawn residue indoors.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-19 - Day 18 (2026-12-20)
 File name: `images/2026-12-20.jpg`
-Use real photos with the owner's written permission. No Gemini prompt needed.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona mid-zoomies, motion blur, tiny cell characters cheering. Text on the image, exactly and correctly spelled, nothing else: "Play, rest, stress: still being studied.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
-## 2026-12-21 (Mon) - Shortest day, longest nap.
-File name: `images/2026-12-21.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: napping pose. Mood: "Shortest day, longest nap.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
-
-## 2026-12-22 (Tue) - Your dog's 2027 checklist.
+## I-20 - Day 20 (2026-12-22)
 File name: `images/2026-12-22.jpg`
-Prompt: Square 1:1 social media image of Kona, the dog in the attached photo. Scene: checklist graphic. Mood: "Your dog's 2027 checklist.". Bright, clean, friendly style. Keep Kona's look identical to the photo. No real people, no logos, no pills or product claims. If text appears, keep it to a few short, correctly spelled words.
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona guarding a garage shelf beside a locked cabinet. Text on the image, exactly and correctly spelled, nothing else: "Lock it like the treat jar.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-21 - Day 21 (2026-12-23)
+File name: `images/2026-12-23_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Before: Kona with a scratched plastic bowl and a plastic bag. Text on the image, exactly and correctly spelled, nothing else: "Before.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-22 - Day 21 (2026-12-23)
+File name: `images/2026-12-23_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: After: stainless bowl, glass food container, cloth bag, Kona beaming. Text on the image, exactly and correctly spelled, nothing else: "After.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-23 - Day 22 (2026-12-24)
+File name: `images/2026-12-24.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in reading glasses squinting at a long ingredient list. Text on the image, exactly and correctly spelled, nothing else: "I read labels. Sort of.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-24 - Day 24 (2026-12-26)
+File name: `images/2026-12-26.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona with the FETCH paddle beside a chocolate bar and grapes, both with a big no sign. Text on the image, exactly and correctly spelled, nothing else: "Natural = always safe? FETCH.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-25 - Day 25 (2026-12-27)
+File name: `images/2026-12-27_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in tiny boots on a snowy path. Text on the image, exactly and correctly spelled, nothing else: "Winter paw routine.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-26 - Day 25 (2026-12-27)
+File name: `images/2026-12-27_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Checklist graphic with a Kona icon. Text on the image, exactly and correctly spelled, nothing else: "Wipe. Dry. Check pads. Repeat.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-27 - Day 26 (2026-12-28)
+File name: `images/2026-12-28.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona at a Q and A desk with a small microphone. Text on the image, exactly and correctly spelled, nothing else: "Ask Kona anything.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-28 - Day 28 (2026-12-30)
+File name: `images/2026-12-30.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Cheat sheet: apple, paw, bowl icons around Kona. Text on the image, exactly and correctly spelled, nothing else: "Cell Class cheat sheet.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-29 - Day 29 (2026-12-31)
+File name: `images/2026-12-31_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona stamping CASE CLOSED on a folder. Text on the image, exactly and correctly spelled, nothing else: "Case closed (for now).". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-30 - Day 29 (2026-12-31)
+File name: `images/2026-12-31_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Five-icon checklist: bowl, wipe, vacuum, lock, label. Text on the image, exactly and correctly spelled, nothing else: "5 things this week.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-31 - Day 30 (2027-01-01)
+File name: `images/2027-01-01_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in a graduation cap with confetti. Text on the image, exactly and correctly spelled, nothing else: "Class dismissed. Not really.". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-32 - Day 30 (2027-01-01)
+File name: `images/2027-01-01_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding a sign with three paw-print poll options. Text on the image, exactly and correctly spelled, nothing else: "What should Kona teach next?". Bright, clean, friendly illustration-photo style. No real people, no brand logos, no product packages, no medical imagery, no pills.
+

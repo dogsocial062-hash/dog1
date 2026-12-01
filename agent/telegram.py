@@ -54,3 +54,34 @@ def send_photo(path, caption=""):
             timeout=60,
         )
     _check(r)
+
+
+def send_media_group(paths, caption=""):
+    """Send 2-10 photos as one album (the first photo carries the caption)."""
+    media, files = [], {}
+    for i, path in enumerate(paths):
+        key = f"p{i}"
+        files[key] = open(path, "rb")
+        item = {"type": "photo", "media": f"attach://{key}"}
+        if i == 0 and caption:
+            item["caption"] = caption[:1024]
+        media.append(item)
+    try:
+        r = requests.post(_api("sendMediaGroup"),
+                          data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "media": json.dumps(media)},
+                          files=files, timeout=120)
+    finally:
+        for f in files.values():
+            f.close()
+    _check(r)
+
+
+def send_video(path, caption=""):
+    with open(path, "rb") as f:
+        r = requests.post(
+            _api("sendVideo"),
+            data={"chat_id": os.environ["TELEGRAM_CHAT_ID"], "caption": caption[:1024]},
+            files={"video": f},
+            timeout=300,
+        )
+    _check(r)

@@ -1,6 +1,6 @@
 """Check Telegram for Approve / Skip taps and post approved drafts to Instagram.
 
-Runs every few minutes from the "Approvals" workflow. Only taps from TELEGRAM_CHAT_ID count.
+Runs every few minutes from the "Approvals" workflow. Only taps made in TELEGRAM_CHAT_ID count (a private chat or a group: any member of that chat can tap).
 state/status.json remembers what was already posted or skipped so nothing posts twice.
 """
 import json
@@ -52,8 +52,11 @@ def main():
             state[date] = "skipped"
             save(state)
             telegram.answer_callback(cb["id"], "Skipped.")
-            telegram.send_message(f"Skipped {date}. Nothing was posted.")
+            who = (cb.get("from") or {}).get("first_name", "Someone")
+            telegram.send_message(f"{who} skipped {date}. Nothing was posted.")
             continue
+        who = (cb.get("from") or {}).get("first_name", "Someone")
+        telegram.send_message(f"{who} approved {date}. Posting now...")
         telegram.answer_callback(cb["id"], "Approved. Posting now...")
         os.environ["POST_DATE"] = date
         os.environ.pop("DRY_RUN", None)

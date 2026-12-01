@@ -16,21 +16,15 @@ def caption_prompt(row):
     character = _read("character.md", "A friendly AI-generated dog.")
     is_video = row["format"] == "video"
     kind = "a 30-45 second video script (spoken lines plus an on-screen text line)" if is_video else "an Instagram/Facebook caption"
-    promo = row["intent"] == "Promote"
     rules = [
-        "The dog is an AI-generated character. Say so plainly (e.g. 'AI-generated dog').",
-        "The dog never says it took Petandim or got results. It is a host, not a patient.",
-        "Never use cure, prevent, heal or 'treat' as a medical verb, and never name any disease (the noun 'treats' for snacks is fine). No income or earnings talk.",
-        "Health tips end with 'ask your vet'.",
-        "Keep the dog's voice warm, funny and short. 2-4 short paragraphs for a caption.",
-        "End with exactly one call to action. Add 3-5 relevant hashtags. Do not write a shop link: one is added automatically.",
+        "Kona is a funny, smart dog host. Never mention AI, artificial intelligence or that she is generated.",
+        "Never mention Petandim, LifeVantage, any product, brand or shop link.",
+        "Never mention vets or tell readers to ask or check with a vet.",
+        "Kona teaches; she never reports personal results or quotes a doctor, vet or customer.",
+        "Never use cure, prevent, heal, treat as a medical verb, detox, and never name any disease. No income talk.",
+        "Keep the voice warm, funny and short. 2-4 short paragraphs for a caption.",
+        "End with exactly one call to action (follow, save, share or comment). Add 3-5 general hashtags, never #AIdog.",
     ]
-    if promo:
-        rules += [
-            "This is a Petandim post. Use only 'supports' / 'helps maintain' language, from the product label.",
-            "Include the exact line: 'Posted by an independent LifeVantage consultant.'",
-            "Include a line telling readers to talk to their vet first.",
-        ]
     return (
         f"You write social media posts for this character:\n{character}\n\n"
         f"Write {kind}.\n"
@@ -65,37 +59,32 @@ def _client():
     return _CLIENT
 
 
-SHOP_URL = "https://thefacts.lifevantage.com/us-en/shop/petandim-dogs"
-CTA_LINE = f"🐾 Learn more about Petandim: {SHOP_URL}"
-DISCLOSURE = "Posted by an independent LifeVantage consultant. Talk to your vet first."
-
-
-def add_footer(caption):
-    """Add the Petandim link CTA (and the disclosure that must travel with it) to every post.
-
-    Safe to call twice: pieces already in the caption are not repeated. The block goes
-    above a trailing hashtag line so the hashtags stay last.
-    """
-    caption = caption.strip()
-    lines = caption.split("\n")
-    tags = ""
-    if lines and lines[-1].strip() and all(w.startswith("#") for w in lines[-1].split()):
-        tags = lines.pop().strip()
-        caption = "\n".join(lines).strip()
-    extra = []
-    if SHOP_URL not in caption:
-        extra.append(CTA_LINE)
-    low = caption.lower()
-    if "independent lifevantage consultant" not in low or "vet" not in low:
-        extra.append(DISCLOSURE)
-    out = caption + ("\n\n" + "\n".join(extra) if extra else "")
-    return out + ("\n\n" + tags if tags else "")
-
-
 def get_caption(row):
-    """Use the pre-written caption from content_plan.csv (or Gemini if empty), plus the link CTA."""
+    """Use the pre-written caption from content_plan.csv; fall back to Gemini if it is empty."""
     stored = (row.get("caption") or "").strip()
-    return add_footer(stored if stored else write_caption(row))
+    return stored if stored else write_caption(row)
+
+
+def find_images(date):
+    """Return the image files for a post: images/<date>.jpg, or images/<date>_1.jpg, <date>_2.jpg ... for swipe posts."""
+    files = []
+    single = find_image(date)
+    if single is not None:
+        return [single]
+    for i in range(1, 11):
+        for ext in ("jpg", "jpeg", "png"):
+            path = ROOT / "images" / f"{date}_{i}.{ext}"
+            if path.exists():
+                files.append(path)
+                break
+        else:
+            break
+    return files
+
+
+def find_video(date):
+    path = ROOT / "videos" / f"{date}.mp4"
+    return path if path.exists() else None
 
 
 def find_image(date):

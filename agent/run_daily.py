@@ -46,7 +46,7 @@ def main():
     date = os.getenv("POST_DATE") or today_et()
     row = plan.get_row(date)
     if not row:
-        msg = f"No post planned for {date}. Nothing to do. (Plan runs 2026-11-23 to 2026-12-22.)"
+        msg = f"No post planned for {date}. Nothing to do."
         print(msg)
         # On a manual run, tell the user in Telegram so a silent result is never confusing.
         if os.getenv("GITHUB_EVENT_NAME") == "workflow_dispatch" and os.getenv("TELEGRAM_BOT_TOKEN"):
@@ -73,41 +73,54 @@ def main():
     issues = safety.check(row, caption)
     (OUT / f"{date}.txt").write_text(caption, encoding="utf-8")
 
-    header = f"Draft for {row['date']} ({row['day']}) - {row['format']} - {row['intent']}"
-    if row["format"] == "image":
-        img = draft.find_image(date)
-        if img is None and os.getenv("USE_GEMINI_IMAGES") == "1" and os.getenv("GEMINI_API_KEY"):
+    header = f"Draft for {row['date']} ({row['day']}) - {row['format']} - {row['pillar']}"
+    fmt = row["format"]
+    ready = False  # True when every file needed to post is in the repo
+    if fmt in ("image", "carousel"):
+        imgs = draft.find_images(date)
+        need = 1 if fmt == "image" else 2
+        if len(imgs) < need and os.getenv("USE_GEMINI_IMAGES") == "1" and os.getenv("GEMINI_API_KEY") and fmt == "image":
             img = stage("Gemini image", lambda: draft.make_image(row, OUT / f"{date}.png"))
             if img is None:
                 failed = True
-        if img is not None:
-            if stage("Telegram photo", lambda: telegram.send_photo(img, header)) is None:
+            else:
+                imgs = [img]
+        if len(imgs) >= need:
+            ready = True
+            if fmt == "image":
+                step = lambda: telegram.send_photo(imgs[0], header)
+            else:
+                step = lambda: telegram.send_media_group(imgs, header)
+            if stage("Telegram photo", step) is None:
                 return 1
         else:
             stage("Telegram", lambda: telegram.send_message(
-                header + f"\nNO IMAGE YET. Add images/{date}.jpg to the repo "
-                "(see image_prompts.md for the Gemini prompt)."))
+                header + f"\nIMAGES NOT READY ({len(imgs)} of {need}). Add them to images/ "
+                "(see image_prompts.md). Nothing will be posted today."))
     else:
+        vid = draft.find_video(date)
         script = (row.get("script") or "").strip()
-        note = header + "\n(Video day. HeyGen render is added in step 3.)"
-        if script:
-            note += "\n\nVIDEO SCRIPT:\n" + script
-        if stage("Telegram", lambda: telegram.send_message(note)) is None:
-            return 1
+        if vid is not None:
+            ready = True
+            if stage("Telegram video", lambda: telegram.send_video(vid, header)) is None:
+                return 1
+        else:
+            note = header + "\nREEL NOT READY. Add videos/" + date + ".mp4 to the repo. Nothing will be posted today."
+            if script:
+                note += "\n\nSCRIPT:\n" + script
+            if stage("Telegram", lambda: telegram.send_message(note)) is None:
+                return 1
 
     if stage("Telegram caption", lambda: telegram.send_message(caption)) is None:
         return 1
     if issues:
         msg = "SAFETY CHECK FAILED - will NOT post:\n- " + "\n- ".join(issues)
         stage("Telegram", lambda: telegram.send_message(msg))
-    elif row["format"] == "image" and img is not None:
+    elif ready:
         stage("Telegram", lambda: telegram.send_message(
-            "Safety check passed. Tap Approve and I will post this to Instagram automatically "
-            "(within about 5 minutes).",
+            "Safety check passed. Anyone in this chat can tap Approve and it posts to Instagram "
+            "automatically (within about 5 minutes).",
             buttons=[[("✅ Approve & post", f"approve:{date}"), ("❌ Skip today", f"skip:{date}")]]))
-    else:
-        stage("Telegram", lambda: telegram.send_message(
-            "Safety check passed. This one needs a manual post (video, or no image yet)."))
     if failed:
         return 1
     return 0

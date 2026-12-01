@@ -1,22 +1,25 @@
-"""Compliance checks run on every draft before it reaches Telegram.
+"""Checks run on every draft before it reaches Telegram, and again before posting.
 
-These are guardrails, not legal advice. Always check Petandim posts against
-LifeVantage's approved claims and the product label.
+Guardrails, not legal advice. Plan v2 rules: no AI wording, no Petandim/LifeVantage,
+no vet-check lines, no disease or income claims.
 """
 import re
 
-# Disease / treatment claims and income claims are never allowed.
 BANNED_PATTERNS = [
+    # health and income claims
     r"\bcure[sd]?\b", r"\btreat(ed|ing|ment)\b", r"\bto treat\b",  # the noun "treats" (dog treats) is allowed
     r"\bprevent(s|ed|ing)?\b",
     r"\bheal(s|ed|ing)?\b", r"\bdiagnos\w*", r"\barthritis\b", r"\bcancer\b",
     r"\btumou?r\b", r"\bdiabet\w*", r"\bkidney (disease|failure)\b",
-    r"\bclinically proven\b", r"\bguarantee[sd]?\b", r"\bmiracle\b",
+    r"\bclinically proven\b", r"\bguarantee[sd]?\b", r"\bmiracle\b", r"\bdetox\w*",
     r"\bincome\b", r"\bearn(ing|ings)?\b", r"\bpassive income\b", r"\bget paid\b",
+    # plan v2 rules: never mention these
+    r"petandim", r"lifevantage", r"thefacts\.lifevantage",
+    r"\bvets?\b", r"veterinar\w*",
+    r"artificial intelligence", r"ai-generated", r"ai generated",
 ]
-
-AI_LABEL = re.compile(r"\bAI\b|AI-generated", re.IGNORECASE)
-CONSULTANT_LINE = re.compile(r"independent\s+LifeVantage\s+consultant", re.IGNORECASE)
+# Case-sensitive: catches "AI", "AIdog", "#AIdog" but not words like "said" or "air".
+AI_WORD = re.compile(r"AI(?![a-z])|AI[A-Za-z]*dog|#AI\w*")
 
 
 def check(row, caption):
@@ -25,20 +28,19 @@ def check(row, caption):
     text = f"{row.get('hook', '')} {caption} {row.get('script', '')}"
 
     if re.search(r"\[[A-Z][A-Z ]+\]", caption):
-        issues.append("Caption still has a [PLACEHOLDER] to fill in (dog name, owner name).")
+        issues.append("Caption still has a [PLACEHOLDER] to fill in.")
 
     for pattern in BANNED_PATTERNS:
         m = re.search(pattern, text, re.IGNORECASE)
         if m:
-            issues.append(f"Banned word or claim: '{m.group(0)}'")
+            issues.append(f"Not allowed in this plan: '{m.group(0)}'")
 
-    if not AI_LABEL.search(caption):
-        issues.append("Caption is missing the AI label (e.g. 'AI-generated dog').")
+    m = AI_WORD.search(text)
+    if m:
+        issues.append(f"Not allowed in this plan: '{m.group(0)}'")
 
-    if row.get("intent") == "Promote":
-        if not CONSULTANT_LINE.search(caption):
-            issues.append("Petandim post is missing 'independent LifeVantage consultant'.")
-        if "ask your vet" not in caption.lower() and "talk to your vet" not in caption.lower():
-            issues.append("Petandim post should say to ask or talk to your vet.")
-
+    if not caption.strip():
+        issues.append("Caption is empty.")
+    if len(re.findall(r"#\w+", caption)) > 5:
+        issues.append("More than 5 hashtags (Instagram's limit).")
     return issues

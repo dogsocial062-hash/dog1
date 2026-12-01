@@ -50,11 +50,20 @@ DRY_RUN=1 POST_DATE=2026-11-28 python -m agent.run_daily
 - [ ] Step 3: HeyGen video on Thursdays
 - [ ] Step 4: fully unattended in the cloud
 
+## Plan v2 (current)
+
+`content_plan.csv` is the 30-day plan starting 2026-12-03 (change `START` in the generator to shift it). Rules enforced by
+`agent/safety.py`: no AI wording, no Petandim or LifeVantage, no vet lines, no disease or income claims, at most 5 hashtags.
+The first plan is kept in `archive_v1/`.
+
+Files per day: single image `images/YYYY-MM-DD.jpg`; swipe post `images/YYYY-MM-DD_1.jpg` and `_2.jpg`; reel `videos/YYYY-MM-DD.mp4`.
+Gemini prompts are in `image_prompts.md`.
+
 ## Automatic posting with Telegram approval
 
-1. **Daily draft** (9:00 am ET) sends the image, caption and safety result to Telegram with
-   **Approve & post** and **Skip today** buttons.
-2. **Approvals** workflow (every ~5 minutes) reads your taps. Approve posts to Instagram;
-   Skip does nothing. `state/status.json` records what was posted so nothing posts twice.
-3. Failures and successes come back to Telegram. Video days and posts that fail the safety check
-   are never auto-posted.
+1. **Daily draft** (9:00 am ET) sends the images or reel, caption and safety result to the Telegram chat with
+   **Approve & post** and **Skip today** buttons. If the files are not in the repo yet, it says so and posts nothing.
+2. **Approvals** workflow (every ~5 minutes) reads the taps. Approve posts to Instagram; Skip does nothing.
+   If `TELEGRAM_CHAT_ID` is a group, any member of the group can tap. The group sees who approved.
+   `state/status.json` records what was posted so nothing posts twice.
+3. Results come back to Telegram. Posts that fail the safety check never get a button.
