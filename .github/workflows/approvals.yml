@@ -4,12 +4,16 @@ on:
   schedule:
     - cron: "*/5 * * * *"   # checks Telegram for Approve / Skip taps
   workflow_dispatch:
+    inputs:
+      update:
+        description: "Telegram tap forwarded by the relay (JSON). Leave empty to poll."
+        required: false
 
 permissions:
   contents: write
 
 concurrency:
-  group: approvals
+  group: approvals-${{ github.run_id }}   # one group per run so quick taps never replace each other
   cancel-in-progress: false
 
 jobs:
@@ -27,6 +31,7 @@ jobs:
           INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          TELEGRAM_UPDATE: ${{ github.event.inputs.update }}
         run: python -m agent.process_approvals
       - name: Save state
         if: always()

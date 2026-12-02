@@ -24,15 +24,27 @@ def save(state):
 
 def main():
     chat = str(os.environ["TELEGRAM_CHAT_ID"])
-    updates = telegram.get_updates()
+    pushed = os.getenv("TELEGRAM_UPDATE", "").strip()
+    if pushed:
+        # Instant mode: the SiteGround relay forwarded one tap straight from Telegram.
+        updates = [json.loads(pushed)]
+    else:
+        try:
+            updates = telegram.get_updates()
+        except RuntimeError as e:
+            if "409" in str(e):  # a webhook is active, so Telegram will not hand out polled updates
+                print("Webhook is active: taps arrive through the relay. Nothing to poll.")
+                return 0
+            raise
     if not updates:
         print("No new taps.")
         return 0
     state = load()
     code = 0
     for u in updates:
-        # Confirm each update right away so a crash can never cause a second post.
-        telegram.get_updates(offset=u["update_id"] + 1)
+        if not pushed:
+            # Confirm each update right away so a crash can never cause a second post.
+            telegram.get_updates(offset=u["update_id"] + 1)
         cb = u.get("callback_query")
         if not cb or not cb.get("data"):
             continue

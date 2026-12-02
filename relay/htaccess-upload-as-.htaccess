@@ -1,0 +1,3 @@
+<Files "kona-config.php">
+  Require all denied
+</Files>
