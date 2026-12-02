@@ -2,13 +2,18 @@ name: Daily draft
 
 on:
   schedule:
-    # 6:00 am EST = 11:00 UTC. GitHub often skips or delays runs at the top of the hour, so several
-    # triggers at odd minutes act as a safety net; state/sent.json makes sure only the first one sends.
-    - cron: "7 11 * * *"
-    - cron: "27 11 * * *"
+    # Goal: send the draft between 5 and 6 am New York time all year (DST on or off).
+    # 5 am ET = 10:00 UTC in winter (EST) and 09:00 UTC in summer (EDT), so triggers cover both.
+    # The code skips any trigger that fires before 5 am ET, and state/sent.json keeps it to one send per day.
+    # Odd minutes are used because GitHub often drops runs scheduled exactly on the hour.
+    - cron: "7 9 * * *"
+    - cron: "27 9 * * *"
+    - cron: "47 9 * * *"
+    - cron: "7 10 * * *"
+    - cron: "27 10 * * *"
+    - cron: "47 10 * * *"
+    - cron: "17 11 * * *"
     - cron: "47 11 * * *"
-    - cron: "17 12 * * *"
-    - cron: "47 12 * * *"
   workflow_dispatch:
     inputs:
       post_date:

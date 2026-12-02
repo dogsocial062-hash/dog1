@@ -61,9 +61,16 @@ def mark_sent(date):
 def main():
     date = os.getenv("POST_DATE") or today_et()
     # Several cron triggers exist as a safety net (GitHub sometimes drops one). Only the first sends.
-    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and already_sent(date):
-        print(f"Draft for {date} was already sent. Nothing to do.")
-        return 0
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule":
+        # Triggers are listed in UTC for both winter (EST) and summer (EDT). Only act once it is
+        # 5 am New York time or later (hours 5-7 are a fallback if early triggers were dropped).
+        hour = dt.datetime.now(zoneinfo.ZoneInfo("America/New_York")).hour
+        if not 5 <= hour <= 7:
+            print(f"It is {hour}:xx in New York, outside the 5-7 am window. Skipping this trigger.")
+            return 0
+        if already_sent(date):
+            print(f"Draft for {date} was already sent. Nothing to do.")
+            return 0
     row = plan.get_row(date)
     if not row:
         msg = f"No post planned for {date}. Nothing to do."
