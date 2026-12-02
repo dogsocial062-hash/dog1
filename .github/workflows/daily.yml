@@ -2,12 +2,25 @@ name: Daily draft
 
 on:
   schedule:
-    - cron: "0 11 * * *"   # 11:00 UTC = 5:00 pm Dhaka; GitHub delays up to ~1 hr, so the draft lands well before 7 pm Dhaka
+    # 6:00 am EST = 11:00 UTC. GitHub often skips or delays runs at the top of the hour, so several
+    # triggers at odd minutes act as a safety net; state/sent.json makes sure only the first one sends.
+    - cron: "7 11 * * *"
+    - cron: "27 11 * * *"
+    - cron: "47 11 * * *"
+    - cron: "17 12 * * *"
+    - cron: "47 12 * * *"
   workflow_dispatch:
     inputs:
       post_date:
         description: "Date to draft (YYYY-MM-DD). Leave empty for today."
         required: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-draft
+  cancel-in-progress: false
 
 jobs:
   draft:
@@ -32,3 +45,10 @@ jobs:
           name: draft-output
           path: out/
           if-no-files-found: ignore
+      - name: Save sent marker
+        if: always()
+        run: |
+          git config user.name "kona-bot"
+          git config user.email "kona-bot@users.noreply.github.com"
+          git add state/sent.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "Record draft sent" && git pull --rebase -q && git push -q)

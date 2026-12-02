@@ -42,8 +42,28 @@ def today_et():
     return dt.datetime.now(zoneinfo.ZoneInfo("America/New_York")).strftime("%Y-%m-%d")
 
 
+SENT = OUT.parent / "state" / "sent.json"
+
+
+def already_sent(date):
+    import json
+    return SENT.exists() and date in json.loads(SENT.read_text())
+
+
+def mark_sent(date):
+    import json
+    SENT.parent.mkdir(exist_ok=True)
+    data = json.loads(SENT.read_text()) if SENT.exists() else {}
+    data[date] = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    SENT.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
+
+
 def main():
     date = os.getenv("POST_DATE") or today_et()
+    # Several cron triggers exist as a safety net (GitHub sometimes drops one). Only the first sends.
+    if os.getenv("GITHUB_EVENT_NAME") == "schedule" and already_sent(date):
+        print(f"Draft for {date} was already sent. Nothing to do.")
+        return 0
     row = plan.get_row(date)
     if not row:
         msg = f"No post planned for {date}. Nothing to do."
@@ -119,8 +139,9 @@ def main():
     elif ready:
         stage("Telegram", lambda: telegram.send_message(
             "Safety check passed. Anyone in this chat can tap Approve and it posts to Instagram "
-            "automatically (within about 5 minutes).",
+            "automatically.",
             buttons=[[("✅ Approve & post", f"approve:{date}"), ("❌ Skip today", f"skip:{date}")]]))
+    mark_sent(date)
     if failed:
         return 1
     return 0
