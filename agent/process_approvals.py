@@ -77,7 +77,10 @@ def main():
             telegram.send_message(f"{who} skipped {date}. Nothing was posted.")
             continue
         who = (cb.get("from") or {}).get("first_name", "Someone")
-        telegram.send_message(f"{who} approved {date}. Posting now...")
+        try:
+            telegram.send_message(f"{who} approved {date}. Posting now...")
+        except Exception as e:  # noqa: BLE001  (a notice failing must not stop the post)
+            print(f"Notice skipped: {type(e).__name__}")
         telegram.answer_callback(cb["id"], "Approved. Posting now...")
         os.environ["POST_DATE"] = date
         os.environ.pop("DRY_RUN", None)
