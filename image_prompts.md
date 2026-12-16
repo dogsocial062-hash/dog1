@@ -132,3 +132,69 @@ Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached 
 File name: `images/2026-12-30_2.jpg`
 Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding a sign with three paw-print poll options. Text on the image, exactly and correctly spelled, nothing else: "What should Kona teach next?". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
 
+
+# Added: Dec 31 to Jan 15 (Kona's New Year)
+
+## I-33 - (2027-01-01)
+File name: `images/2027-01-01.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in a tiny party hat sitting at a desk next to a small chalkboard. Text on the image, exactly and correctly spelled, nothing else: "Happy New Year. Class is back in session.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-34 - (2027-01-02)
+File name: `images/2027-01-02_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding a pen beside an open notebook on a desk. Text on the image, exactly and correctly spelled, nothing else: "Kona's 2027 resolutions". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-35 - (2027-01-02)
+File name: `images/2027-01-02_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona sitting beside a chalkboard with a numbered list. Text on the image, exactly and correctly spelled, nothing else: "1. Sniff the label  2. Add a color  3. Check the paws  4. Less plastic  5. Learn something new". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-36 - (2027-01-03)
+File name: `images/2027-01-03.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona asleep on a cushion with soft moonlight coming through a window. Text on the image, exactly and correctly spelled, nothing else: "The night shift is working.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-37 - (2027-01-05)
+File name: `images/2027-01-05.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in a detective hat with a magnifying glass over a rubber squeaky toy. Text on the image, exactly and correctly spelled, nothing else: "Case file #4: the squeaky toy". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-38 - (2027-01-06)
+File name: `images/2027-01-06_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding two paddles in her mouth, one saying FACT and one saying FETCH. Text on the image, exactly and correctly spelled, nothing else: "Winter myths: Fact or Fetch". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-39 - (2027-01-06)
+File name: `images/2027-01-06_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona wearing a small scarf standing in light snow. Text on the image, exactly and correctly spelled, nothing else: "Snow is just water? FETCH. Wipe those paws.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-40 - (2027-01-07)
+File name: `images/2027-01-07.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona on a park path with her nose to the ground in soft morning light. Text on the image, exactly and correctly spelled, nothing else: "10 minutes of sniffing counts as homework.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-41 - (2027-01-09)
+File name: `images/2027-01-09.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona sitting at a small podium with a microphone. Text on the image, exactly and correctly spelled, nothing else: "Ask Kona anything. Reply below.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-42 - (2027-01-10)
+File name: `images/2027-01-10_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona wearing a small graduation-style cap with a pencil beside her. Text on the image, exactly and correctly spelled, nothing else: "Cell Class midterm". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-43 - (2027-01-10)
+File name: `images/2027-01-10_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona sitting in front of a chalkboard quiz. Text on the image, exactly and correctly spelled, nothing else: "Q1: Cells turn food into what? Q2: Which shift tidies up at night? Q3: Is plastic only an ocean problem?". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-44 - (2027-01-11)
+File name: `images/2027-01-11.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona holding one front paw up toward the camera so the paw pads are visible. Text on the image, exactly and correctly spelled, nothing else: "10-second paw check". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-45 - (2027-01-13)
+File name: `images/2027-01-13.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona at a chalkboard beside a wooden bowl of colorful dog-safe vegetables. Text on the image, exactly and correctly spelled, nothing else: "Real food first. Read the label.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-46 - (2027-01-14)
+File name: `images/2027-01-14_1.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona in a detective hat beside a closed folder with a CASE CLOSED stamp. Text on the image, exactly and correctly spelled, nothing else: "Case closed: five small swaps". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-47 - (2027-01-14)
+File name: `images/2027-01-14_2.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona sitting beside a clipboard checklist. Text on the image, exactly and correctly spelled, nothing else: "Wash beds. Wipe paws. Vacuum often. Simple materials. Replace worn toys.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
+
+## I-48 - (2027-01-15)
+File name: `images/2027-01-15.jpg`
+Prompt: Square 1:1 social media image. Character: Kona, the dog in the attached photo, keep her look identical. Scene: Kona wearing a small backpack and looking toward a sunrise. Text on the image, exactly and correctly spelled, nothing else: "New semester, same curious pup.". Photorealistic photograph of a real dog, natural soft light, sharp focus, realistic fur, shot on a DSLR. Not a cartoon, not an illustration, not a 3D render. Kona's face, ears, markings and eye color must match the attached photo exactly. Any text is a clean modern sans-serif caption overlay. No real people, no brand logos, no product packages, no medical imagery, no pills.
