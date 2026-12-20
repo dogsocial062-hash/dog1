@@ -16,7 +16,7 @@ from agent import draft, plan, safety
 OUT = pathlib.Path(__file__).resolve().parent.parent / "out"
 
 
-SECRET_VARS = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID")
+SECRET_VARS = ("GEMINI_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID", "INSTAGRAM_ACCESS_TOKEN")
 
 
 def scrub(text):
@@ -43,6 +43,31 @@ def today_et():
 
 
 SENT = OUT.parent / "state" / "sent.json"
+STATUS = OUT.parent / "state" / "status.json"
+
+# Brandon's request (Dec 21, 2026): no approval step until Jan 7, 2027. Posts dated on or before
+# this day are published automatically right after the safety check passes. From the next day on,
+# the normal Approve button returns. Override with the AUTO_POST_UNTIL repo variable (YYYY-MM-DD),
+# or set it to "off" to turn auto-posting off.
+AUTO_POST_UNTIL = "2027-01-07"
+
+
+def auto_post_enabled(date):
+    limit = (os.getenv("AUTO_POST_UNTIL") or AUTO_POST_UNTIL).strip()
+    return limit.lower() != "off" and date <= limit
+
+
+def post_status(date):
+    import json
+    return json.loads(STATUS.read_text()).get(date) if STATUS.exists() else None
+
+
+def set_post_status(date, value):
+    import json
+    STATUS.parent.mkdir(exist_ok=True)
+    data = json.loads(STATUS.read_text()) if STATUS.exists() else {}
+    data[date] = value
+    STATUS.write_text(json.dumps(data, indent=2, sort_keys=True) + "\n")
 
 
 def already_sent(date):
@@ -143,6 +168,22 @@ def main():
     if issues:
         msg = "SAFETY CHECK FAILED - will NOT post:\n- " + "\n- ".join(issues)
         stage("Telegram", lambda: telegram.send_message(msg))
+    elif ready and auto_post_enabled(date):
+        if post_status(date):
+            stage("Telegram", lambda: telegram.send_message(
+                f"{date} is already marked {post_status(date)}. Not posting again."))
+        else:
+            stage("Telegram", lambda: telegram.send_message(
+                f"Safety check passed. Auto-posting {date} to Instagram now (no approval needed until "
+                f"{(os.getenv('AUTO_POST_UNTIL') or AUTO_POST_UNTIL).strip()})."))
+            from agent import publish_instagram
+            os.environ["POST_DATE"] = date
+            os.environ.pop("DRY_RUN", None)
+            if publish_instagram.main() == 0:
+                set_post_status(date, "published")
+            else:
+                set_post_status(date, "failed")  # publish_instagram already sent the reason to Telegram
+                failed = True
     elif ready:
         stage("Telegram", lambda: telegram.send_message(
             "Safety check passed. Anyone in this chat can tap Approve and it posts to Instagram "

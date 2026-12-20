@@ -43,6 +43,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           POST_DATE: ${{ github.event.inputs.post_date }}
           USE_GEMINI_IMAGES: ${{ vars.USE_GEMINI_IMAGES }}
+          INSTAGRAM_ACCESS_TOKEN: ${{ secrets.INSTAGRAM_ACCESS_TOKEN }}
+          INSTAGRAM_USER_ID: ${{ secrets.INSTAGRAM_USER_ID }}
+          AUTO_POST_UNTIL: ${{ vars.AUTO_POST_UNTIL }}
         run: python -m agent.run_daily
       - uses: actions/upload-artifact@v4
         if: always()
@@ -55,5 +58,5 @@ jobs:
         run: |
           git config user.name "kona-bot"
           git config user.email "kona-bot@users.noreply.github.com"
-          git add state/sent.json 2>/dev/null || true
+          git add state/sent.json state/status.json 2>/dev/null || true
           git diff --cached --quiet || (git commit -m "Record draft sent" && git pull --rebase -q && git push -q)
