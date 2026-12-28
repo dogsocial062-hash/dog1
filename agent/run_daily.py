@@ -88,10 +88,12 @@ def main():
     # Several cron triggers exist as a safety net (GitHub sometimes drops one). Only the first sends.
     if os.getenv("GITHUB_EVENT_NAME") == "schedule":
         # Triggers are listed in UTC for both winter (EST) and summer (EDT). Only act once it is
-        # 5 am New York time or later (hours 5-7 are a fallback if early triggers were dropped).
+        # 5 am New York time or later. GitHub has been starting scheduled runs 6+ hours late
+        # (Dec 22-27 runs began around noon New York time), so any hour from 5 to 23 counts.
+        # The ET date is used for the post, so a late run still posts the right day, once.
         hour = dt.datetime.now(zoneinfo.ZoneInfo("America/New_York")).hour
-        if not 5 <= hour <= 7:
-            print(f"It is {hour}:xx in New York, outside the 5-7 am window. Skipping this trigger.")
+        if hour < 5:
+            print(f"It is {hour}:xx in New York, before 5 am. Skipping this trigger.")
             return 0
         if already_sent(date):
             print(f"Draft for {date} was already sent. Nothing to do.")
